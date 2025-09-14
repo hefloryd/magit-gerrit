@@ -216,25 +216,25 @@ Succeed even if branch already exist
 
 (defun magit-gerrit-pretty-print-reviewer (name email crdone vrdone)
   (let* ((crstr (propertize (if crdone (format "%+2d" (string-to-number crdone)) "  ")
-                            'face '(magit-diff-lines-heading bold)))
+                            'font-lock-face '(magit-diff-lines-heading bold)))
          (vrstr (propertize (if vrdone (format "%+2d" (string-to-number vrdone)) "  ")
-                            'face '(magit-diff-added-highlight bold)))
-         (namestr (propertize (or name "") 'face 'magit-refname))
+                            'font-lock-face '(magit-diff-added-highlight bold)))
+         (namestr (propertize (or name "") 'font-lock-face 'magit-refname))
          (emailstr (propertize (if email (concat "(" email ")") "")
-                               'face 'change-log-name)))
+                               'font-lock-face 'change-log-name)))
     (format "%-12s%s %s" (concat crstr " " vrstr) namestr emailstr)))
 
 (defun magit-gerrit-pretty-print-review (num subj owner-name &optional draft)
   ;; window-width - two prevents long line arrow from being shown
   (let* ((wid (- (window-width) 2))
-         (numstr (propertize (format "%-10s" num) 'face 'magit-hash))
+         (numstr (propertize (format "%-10s" num) 'font-lock-face 'magit-hash))
          (nlen (length numstr))
          (authmaxlen (/ wid 4))
          (author (propertize (magit-gerrit-string-trunc owner-name authmaxlen)
-                             'face 'magit-log-author))
+                             'font-lock-face 'magit-log-author))
          (subjmaxlen (- wid (length author) nlen 6))
          (subjstr (propertize (magit-gerrit-string-trunc subj subjmaxlen)
-                              'face
+                              'font-lock-face
                               (if draft
                                   'magit-signature-bad
                                 'magit-signature-good)))
