@@ -108,6 +108,14 @@ Typical values would be \"publish\" or \"for\".")
   :group 'magit-gerrit
   :type 'key-sequence)
 
+(defvar-keymap magit-gerrit-reviews-section-map
+  :doc "Keymap for gerrit-review sections.")
+
+(defvar-keymap magit-section-section-map
+  :doc "Keymap for section sections."
+  :parent magit-gerrit-reviews-section-map
+  "<remap> <magit-visit-thing>" #'magit-gerrit-browse-review)
+
 (defun magit-gerrit--command (cmd &rest args)
   (let ((gcmd (concat
                "-x -p 29418 "
