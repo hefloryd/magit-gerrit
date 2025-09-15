@@ -224,9 +224,9 @@ Succeed even if branch already exist
 
 (defun magit-gerrit-pretty-print-reviewer (name email crdone vrdone)
   (let* ((crstr (propertize (if crdone (format "%+2d" (string-to-number crdone)) "  ")
-                            'font-lock-face '(magit-diff-lines-heading bold)))
+                            'font-lock-face '(magit-diff-file-heading bold)))
          (vrstr (propertize (if vrdone (format "%+2d" (string-to-number vrdone)) "  ")
-                            'font-lock-face '(magit-diff-added-highlight bold)))
+                            'font-lock-face '(magit-tag bold)))
          (namestr (propertize (or name "") 'font-lock-face 'magit-refname))
          (emailstr (propertize (if email (concat "(" email ")") "")
                                'font-lock-face 'change-log-name)))
