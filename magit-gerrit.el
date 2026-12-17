@@ -566,7 +566,7 @@ Include the commit message when WITH-COMMIT-MESSAGE is non-nil."
   (or (transient-args 'magit-gerrit-popup)
       (list "")))
 
-(transient-append-suffix 'magit-dispatch "%"
+(transient-append-suffix 'magit-dispatch "r"
   (list magit-gerrit-popup-prefix "Gerrit" 'magit-gerrit-popup))
 
 (transient-define-prefix magit-gerrit-copy-review-popup ()
